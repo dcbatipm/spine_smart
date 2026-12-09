@@ -10,8 +10,9 @@ int main(){
   check(!p.update(20,true,10099));
   check(p.update(20,true,10100)&&p.slouch);
   check(!p.update(20,true,11000)); // one transition, no retrigger each sample
-  check(!p.update(13,true,11001)&&p.slouch); // hysteresis
+  check(!p.update(14.99f,true,11001)&&!p.pending&&!p.slouch);
   check(!p.update(11,true,11002)&&!p.pending&&!p.slouch);
+  check(!p.update(15,true,11003)&&p.pending&&!p.slouch);
   p.update(20,true,12000); p.update(20,false,20000); check(!p.pending);
   p.update(20,true,21000); p.update(NAN,true,22000); check(!p.pending);
   p.reset(); p.update(20,true,UINT32_MAX-5000); check(p.update(20,true,4999));

@@ -12,10 +12,8 @@ public:
   uint32_t since = 0;
   void reset() { pending = false; slouch = false; since = 0; }
   bool update(float angle, bool validAndStill, uint32_t now) {
-    if (!validAndStill || !isfinite(angle)) { reset(); return false; }
-    if (angle < threshold - 3.0f) { reset(); return false; }
+    if (!validAndStill || !isfinite(angle) || angle < threshold) { reset(); return false; }
     if (!pending) {
-      if (angle < threshold) return false;
       pending = true; since = now;
     }
     if (!slouch && uint32_t(now - since) >= holdMs) { slouch = true; return true; }
